@@ -19,7 +19,7 @@
 
 ## Ce que j'ai appris d'un autre rôle
 
-## Score `./scripts/check.sh <mon rôle>` en fin d'atelier
+## Score `./scripts/check.sh infra` en fin d'atelier
 
 ```text
 (collez la sortie ici)
