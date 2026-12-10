@@ -1,7 +1,7 @@
 # 👥 Équipe
-**Nom de l'équipe** : <les-4-Fantastique>
+**Nom de l'équipe** : les-4-Fantastique
 
-**Dépôt** : https://github.com/<ines14421/les-4-Fantastique
+**Dépôt** : https://github.com/ines14421/les-4-Fantastique
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
