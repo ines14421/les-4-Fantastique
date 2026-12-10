@@ -6,7 +6,7 @@
 /api/                    @Gwendy9
 
 # Rôle 2 — Worker
-/worker/                 @LOGIN_WORKER
+/worker/                 @ines14421
 
 # Rôle 3 — Plateforme
 /infra/                  @KeratineCodz
@@ -18,6 +18,6 @@
 /observability/          @dania987
 
 # Fichiers communs : toute l'équipe
-/docs/                   @LOGIN_API @LOGIN_WORKER @KeratineCodz @dania987
-/tests/                  @LOGIN_API @LOGIN_WORKER @KeratineCodz @dania987
-/RENDU.md                @LOGIN_API @LOGIN_WORKER @KeratineCodz @dania987
+/docs/                   @Gwendy9 @ines14421 @KeratineCodz @dania987
+/tests/                  @Gwendy9 @ines14421 @KeratineCodz @dania987
+/RENDU.md                @Gwendy9 @ines14421 @KeratineCodz @dania987
