@@ -1,12 +1,11 @@
 # 👥 Équipe
+**Nom de l'équipe** : les-4-Fantastique
 
-**Nom de l'équipe** : <nom de l'équipe>
-
-**Dépôt** : https://github.com/<owner>/<repo>
+**Dépôt** : https://github.com/ines14421/les-4-Fantastique
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @LOGIN_API | API | <nom prénom> |
+| @Gwendy9 | API | <Rodelin Endy> |
 | @LOGIN_WORKER | Worker | <nom prénom> |
 | @LOGIN_INFRA | Plateforme | <nom prénom> |
 | @LOGIN_OPS | CI & Ops | <nom prénom> |
