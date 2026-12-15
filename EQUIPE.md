@@ -1,4 +1,5 @@
 # 👥 Équipe
+
 **Nom de l'équipe** : les-4-Fantastique
 
 **Dépôt** : https://github.com/ines14421/les-4-Fantastique
@@ -6,7 +7,7 @@
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
 | @Gwendy9 | API | Rodelin Endy |
-| @LOGIN_WORKER | Worker | <nom prénom> |
+| @ines14421 | Worker | Ben Salem Inès |
 | @KeratineCodz | Plateforme | Rayan Moghrabi Darghoth |
 | @dania987 | CI & Ops | Jichi Dania |
 
