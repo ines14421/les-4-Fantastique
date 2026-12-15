@@ -14,10 +14,10 @@
 /stack.yml               @KeratineCodz
 
 # Rôle 4 — CI & Ops
-/.github/workflows/      @LOGIN_OPS
-/observability/          @LOGIN_OPS
+/.github/workflows/      @dania987
+/observability/          @dania987
 
 # Fichiers communs : toute l'équipe
-/docs/                   @LOGIN_API @LOGIN_WORKER @KeratineCodz @LOGIN_OPS
-/tests/                  @LOGIN_API @LOGIN_WORKER @KeratineCodz @LOGIN_OPS
-/RENDU.md                @LOGIN_API @LOGIN_WORKER @KeratineCodz @LOGIN_OPS
+/docs/                   @LOGIN_API @LOGIN_WORKER @KeratineCodz @dania987
+/tests/                  @LOGIN_API @LOGIN_WORKER @KeratineCodz @dania987
+/RENDU.md                @LOGIN_API @LOGIN_WORKER @KeratineCodz @dania987

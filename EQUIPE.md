@@ -5,10 +5,10 @@
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @Gwendy9 | API | <Rodelin Endy> |
+| @Gwendy9 | API | Rodelin Endy |
 | @LOGIN_WORKER | Worker | <nom prénom> |
 | @KeratineCodz | Plateforme | Rayan Moghrabi Darghoth |
-| @LOGIN_OPS | CI & Ops | <nom prénom> |
+| @dania987 | CI & Ops | Jichi Dania |
 
 <!--
 Règles :
