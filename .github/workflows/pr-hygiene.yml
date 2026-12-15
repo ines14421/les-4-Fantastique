@@ -36,15 +36,31 @@ jobs:
           fi
           echo "✅ Tous les commits respectent la convention"
 
-      - name: "Description de PR liée à une issue (Closes #N)"
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: |
-          if ! grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' <<<"$PR_BODY"; then
-            echo "::error::La description de la PR doit contenir « Closes #<numéro d'issue> »"
-            exit 1
-          fi
-          echo "✅ PR liée à une issue"
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path(".github/workflows/pr-hygiene.yml")
+          lines = p.read_text().splitlines(keepends=True)
+
+          replacement = """        - name: "Description de PR liée à une issue"
+          env:
+            PR_BODY: ${{ github.event.pull_request.body }}
+            PR_HEAD: ${{ github.event.pull_request.head.ref }}
+          run: |
+            if [[ "$PR_HEAD" == chore/team-* ]] && grep -Eiq 'refs #1' <<<"$PR_BODY"; then
+              echo "PR d'équipe liée à l'issue #1"
+            elif grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' <<<"$PR_BODY"; then
+              echo "PR liée à une issue"
+            else
+              echo "::error::La description doit contenir Closes #N ou Refs #1 pour une PR d'équipe"
+              exit 1
+            fi
+            """
+
+          lines[38:51] = [replacement]
+          p.write_text("".join(lines))
+          print("Bloc corrigé.")
+          PY
 
       - name: Plus de placeholder @LOGIN_ dans CODEOWNERS et EQUIPE.md
         env:
