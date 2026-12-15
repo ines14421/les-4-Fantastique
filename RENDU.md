@@ -12,19 +12,19 @@
 
 **Q1.** Pourquoi `POST /upload` renvoie-t-il `202 Accepted` et pas `200 OK` ? Que doit faire le client ensuite ?
 
-> …
+> Le dépôt est accepté et mis en file, mais son traitement par le worker n'est pas terminé au moment de la réponse. Le client reçoit le `job_id`, puis interroge `GET /status/<job_id>` jusqu'à `DONE` ou `FAILED`.
 
 **Q2.** Dans quel ordre l'API écrit-elle dans S3, DynamoDB et SQS ? Que se passerait-il si on envoyait le message SQS **avant** d'écrire `PENDING` ?
 
-> …
+> L'API écrit d'abord le fichier dans S3, ensuite l'item `PENDING` dans DynamoDB, puis publie le message SQS. Si SQS était appelé avant DynamoDB, le worker pourrait finir vite et écrire `DONE`, puis l'API écraserait cet état par `PENDING` (ou le statut serait momentanément introuvable).
 
 **Q3.** Comment l'API obtient-elle ses identifiants AWS en compose, puis en Swarm ? Pourquoi garder un « repli » sur les variables d'environnement ?
 
-> …
+> En compose, boto3 lit les variables `AWS_ACCESS_KEY_ID` et `AWS_SECRET_ACCESS_KEY` (valeurs factices pour Floci). En Swarm, `read_secret()` privilégie `/run/secrets/aws_access_key_id` et `/run/secrets/aws_secret_access_key`, puis retombe sur les variables d'environnement. Le repli garde les tests et le développement local compatibles, où les secrets Swarm n'existent pas.
 
 **Q4.** Comparez `docker history` de votre image avant / après le multi-stage. Qu'est-ce qui a disparu de l'image finale, et pourquoi la taille ne baisse-t-elle pas autant qu'espéré ?
 
-> …
+> Avant, l'auto-check mesurait environ **1 282 Mo** avec l'image Python complète et le cache pip. Après le multi-stage, l'image slim et `--no-cache-dir --no-compile`, `docker history` totalise environ **187 Mo**. La baisse n'est pas plus forte car Python et les dépendances nécessaires à l'exécution, notamment boto3/botocore, restent dans l'image finale.
 
 ## 2. Rôle Worker — @…
 

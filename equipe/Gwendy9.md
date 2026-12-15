@@ -27,5 +27,18 @@ La contribution collective nécessite que chaque membre mette à jour sa propre 
 ## Score `./scripts/check.sh <mon rôle>` en fin d'atelier
 
 ```text
-(collez la sortie ici)
+━━ Rôle API (api/)
+  ✅ Image localhost:5000/pipeline-api:1.0.0 construite
+  ✅ L'image tourne avec un utilisateur non-root (USER 10001)
+  ✅ Dockerfile multi-stage (≥ 2 FROM)
+  ✅ Image < 200 Mo (actuellement 186 Mo)
+  ✅ HEALTHCHECK présent dans l'image
+  ✅ GET /healthz → 200 {"status": "ok"}
+  ✅ POST /upload → 202 + job_id
+  ✅ GET /status/<id> → 200 (et 404 si inconnu)
+  ✅ GET /metrics expose uploads_total, http_requests_total, upload_bytes
+  ✅ Tests unitaires api/ (pytest)
+
+━━ Score
+  api     10 / 10
 ```

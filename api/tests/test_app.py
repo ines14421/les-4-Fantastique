@@ -7,6 +7,7 @@ import sys
 
 import boto3
 import pytest
+from botocore.exceptions import EndpointConnectionError
 from moto import mock_aws
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -40,6 +41,16 @@ def test_healthz_ok(client):
     resp = client.get("/healthz")
     assert resp.status_code == 200
     assert resp.get_json()["status"] == "ok"
+
+
+def test_healthz_returns_503_when_floci_is_unavailable(client, monkeypatch):
+    def unavailable(*_args, **_kwargs):
+        raise EndpointConnectionError(endpoint_url="http://floci:4566")
+
+    monkeypatch.setattr(api, "aws", unavailable)
+    resp = client.get("/healthz")
+    assert resp.status_code == 503
+    assert resp.get_json() == {"status": "error"}
 
 
 def test_upload_returns_202_and_job_id(client):
@@ -79,7 +90,7 @@ def test_metrics_exposes_counters(client):
     upload(client)
     text = client.get("/metrics").get_data(as_text=True)
     assert "uploads_total" in text
-    assert "http_requests_total" in text
+    assert 'http_requests_total{code="202",route="/upload"}' in text
     assert "upload_bytes_bucket" in text
 
 
